@@ -51,7 +51,7 @@ import mujoco
 import numpy as np
 from ml_collections import config_dict
 from mujoco import mjx
-from mujoco_playground._src import mjx_env
+from embodied.envs.custom_envs import mjx_env
 
 
 _ROOT = Path(__file__).resolve().parent

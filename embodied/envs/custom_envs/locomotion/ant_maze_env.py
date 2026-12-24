@@ -9,7 +9,7 @@ from mujoco import mjx
 from etils import epath
 from ml_collections import config_dict
 
-from mujoco_playground._src import mjx_env
+from embodied.envs.custom_envs import mjx_env
 
 from embodied.envs.custom_envs.locomotion.point_maze_env import (
     BIG_ROOM_MAZE_LAYOUT,

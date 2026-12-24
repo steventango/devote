@@ -8,7 +8,7 @@ import mujoco
 import numpy as np
 from mujoco import mjx
 from ml_collections import config_dict
-from mujoco_playground._src import mjx_env
+from embodied.envs.custom_envs import mjx_env
 
 
 MINI_ROOM_MAZE_LAYOUT = (
