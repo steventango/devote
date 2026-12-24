@@ -621,6 +621,8 @@ def experiment(
         # is the source of truth (set in args_dict above).
         action_repeat=int(config.env.dmc.repeat),
     )
+    if args.script == 'config':
+        return config
     print('Run script:', args.script)
     print('Logdir:', args.logdir)
 
@@ -753,7 +755,7 @@ def main(args):
 
     run_label = args.exp_name or f'{args.alg}_{args.config_class}_{args.task}'
     run_name = f'{run_label}_seed_{args.seed}_{{timestamp}}'.replace('/', '_')
-    experiment(
+    return experiment(
         script=args.script,
         policy_eval_mc_episodes=args.policy_eval_mc_episodes,
         policy_eval_mc_max_steps=args.policy_eval_mc_max_steps,
@@ -947,7 +949,7 @@ def main(args):
         replay_priosignal_res=args.replay_priosignal_res,
     )
 
-if __name__ == '__main__':
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description='MTTest')
 
     # general experiment args
@@ -1149,9 +1151,13 @@ if __name__ == '__main__':
     parser.add_argument('--replay_res_fracs_recency', type=float, default=0.0)
     parser.add_argument('--replay_priosignal_ac', type=str, default='none')   # none | td | rb_td | critic
     parser.add_argument('--replay_priosignal_res', type=str, default='none')  # none | pc
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not args.entity:
         parser.error('Set WANDB_ENTITY to the W&B entity for this run, or pass --entity.')
     if not args.project_name:
         parser.error('Set WANDB_PROJECT to the W&B project for this run, or pass --project_name.')
-    main(args)
+    return args
+
+
+if __name__ == '__main__':
+    main(parse_args())

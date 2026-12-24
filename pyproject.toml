@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devote"
+version = "0.1.0"
+description = "Deep Epistemic Value Functions for Optimistic Exploration"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chex",
+    "cloudpickle",
+    "dm-env",
+    "einops",
+    "flax",
+    "jax",
+    "ml-collections",
+    "msgpack",
+    "mujoco",
+    "mujoco-mjx",
+    "numpy",
+    "optax",
+    "playground",
+    "psutil",
+    "pyzmq",
+    "ruamel.yaml",
+    "tensorflow-probability",
+]
+
+[tool.setuptools.packages.find]
+include = ["devote*", "dreamerv3*", "embodied*", "experiments*", "multimex*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.args", "*.json", "*.obj", "*.png", "*.stl", "*.xml", "*.yaml"]
