@@ -21,11 +21,11 @@ dependencies = [
     "mujoco-mjx",
     "numpy",
     "optax",
-    "playground",
+    "playground<0.1",
     "psutil",
     "pyzmq",
     "ruamel.yaml",
-    "tensorflow-probability",
+    "tfp-nightly",
 ]
 
 [tool.setuptools.packages.find]
