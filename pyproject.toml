@@ -21,12 +21,14 @@ dependencies = [
     "mujoco-mjx",
     "numpy",
     "optax",
-    "playground<0.1",
     "psutil",
     "pyzmq",
     "ruamel.yaml",
     "tfp-nightly",
 ]
+
+[project.optional-dependencies]
+playground = ["playground<0.1"]
 
 [tool.setuptools.packages.find]
 include = ["devote*", "dreamerv3*", "embodied*", "experiments*", "multimex*"]
